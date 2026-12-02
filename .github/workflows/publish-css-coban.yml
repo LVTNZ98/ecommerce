@@ -22,7 +22,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ format('{0}CSS-CoBan/', steps.deployment.outputs.page_url) }}
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -31,15 +31,10 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Stage CSS-CoBan only
-        run: |
-          mkdir -p _site/CSS-CoBan
-          cp -R CSS-CoBan/. _site/CSS-CoBan/
-
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: 'CSS-CoBan'
 
       - name: Deploy to GitHub Pages
         id: deployment
